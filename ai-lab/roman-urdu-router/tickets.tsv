@@ -1,0 +1,57 @@
+split	label	text
+train	delivery	parcel abhi tak nahi aya tracking bhejein
+train	delivery	mere order ki delivery kab hogi
+train	delivery	courier ka tracking number chahiye
+train	delivery	parcel kahan tak pohancha hai
+train	delivery	dispatch ka status bata dein
+train	delivery	delivery rider ka phone nahi lag raha
+train	delivery	shipment kitne din mein ayegi
+train	delivery	order kal dispatch ho jayega kya
+train	refund	mujhe apni payment wapas chahiye
+train	refund	refund kab account mein ayega
+train	refund	paisay wapas kar dein
+train	refund	order cancel ho gaya refund kar dein
+train	refund	wapsi ki amount abhi bank main nahi ayi
+train	refund	mere wallet mein refund pending hai
+train	refund	buyer ko full amount wapas kardo
+train	refund	refund request ka status batao
+train	payment	card se payment fail ho rahi hai
+train	payment	checkout pe transaction reject ho gayi
+train	payment	payment gateway error de raha hai
+train	payment	easypaisa se pay kaise karun
+train	payment	payment confirm hui lekin order nahi bana
+train	payment	debit card accept nahi ho raha
+train	payment	checkout ke waqt amount do baar cut hui
+train	payment	transaction decline ka reason kya hai
+train	account	account ka password bhool gaya
+train	account	profile par email address change karna hai
+train	account	login ke liye otp nahi araha
+train	account	mera account lock ho gaya
+train	account	password reset link expire ho gaya
+train	account	profile number update karna hai
+train	account	sign in ke waqt invalid email aa raha hai
+train	account	verification code dobara bhej dein
+test	delivery	parcel kab milega abhi tracking khali hai
+test	delivery	rider ghar nahi aya lekin delivered likha hai
+test	delivery	courier walon ne shipment wapis bhej di
+test	delivery	mera package kidhr reh gaya
+test	delivery	kal tak dispatch ho sakta hai kya
+test	delivery	order confirm hai delivery date kya hai
+test	refund	refund ki amount wallet mein show nahi hui
+test	refund	cancel hone par paisay kitne din mein milte hain
+test	refund	mera paisa waapis bhej do
+test	refund	bank mein credit ka intezar hai refund approve hai
+test	refund	maang raha hun ke payment mujhe wapas mile
+test	refund	mujhe full reimbursement chaiye
+test	payment	checkout par card decline aa raha
+test	payment	paise cut gaye aur confirmation nahi mili
+test	payment	easy paisa ka payment option gayab hai
+test	payment	transaction complete hone se pehle app band ho gayi
+test	payment	card lagate hi gateway failed aa gaya
+test	payment	jazzcash se bill jama kese karun
+test	account	reset password wali email nahi mil rahi
+test	account	phone badal gaya OTP purane number pe gaya
+test	account	mujhe profile ka number change karna hai
+test	account	account unlock kesay hoga
+test	account	sahi email ke bawajood login error deta
+test	account	apna khata dobara kholna hai

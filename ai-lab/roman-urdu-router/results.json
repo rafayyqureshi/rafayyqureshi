@@ -1,0 +1,149 @@
+{
+  "training_tickets": 32,
+  "test_tickets": 24,
+  "majority_label": "account",
+  "majority_baseline": {
+    "accuracy": 0.25,
+    "macro_f1": 0.1,
+    "per_label": {
+      "account": {
+        "support": 6,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4
+      },
+      "delivery": {
+        "support": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "payment": {
+        "support": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "refund": {
+        "support": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "confusion": {
+      "account": {
+        "account": 6,
+        "delivery": 0,
+        "payment": 0,
+        "refund": 0
+      },
+      "delivery": {
+        "account": 6,
+        "delivery": 0,
+        "payment": 0,
+        "refund": 0
+      },
+      "payment": {
+        "account": 6,
+        "delivery": 0,
+        "payment": 0,
+        "refund": 0
+      },
+      "refund": {
+        "account": 6,
+        "delivery": 0,
+        "payment": 0,
+        "refund": 0
+      }
+    }
+  },
+  "naive_bayes": {
+    "accuracy": 0.7916666666666666,
+    "macro_f1": 0.7923076923076924,
+    "per_label": {
+      "account": {
+        "support": 6,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "delivery": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "payment": {
+        "support": 6,
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307693
+      },
+      "refund": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      }
+    },
+    "confusion": {
+      "account": {
+        "account": 6,
+        "delivery": 0,
+        "payment": 0,
+        "refund": 0
+      },
+      "delivery": {
+        "account": 1,
+        "delivery": 4,
+        "payment": 1,
+        "refund": 0
+      },
+      "payment": {
+        "account": 1,
+        "delivery": 0,
+        "payment": 5,
+        "refund": 0
+      },
+      "refund": {
+        "account": 1,
+        "delivery": 0,
+        "payment": 1,
+        "refund": 4
+      }
+    }
+  },
+  "errors": [
+    {
+      "text": "mera package kidhr reh gaya",
+      "expected": "delivery",
+      "predicted": "account",
+      "known_tokens": 2
+    },
+    {
+      "text": "order confirm hai delivery date kya hai",
+      "expected": "delivery",
+      "predicted": "payment",
+      "known_tokens": 6
+    },
+    {
+      "text": "mera paisa waapis bhej do",
+      "expected": "refund",
+      "predicted": "account",
+      "known_tokens": 3
+    },
+    {
+      "text": "maang raha hun ke payment mujhe wapas mile",
+      "expected": "refund",
+      "predicted": "payment",
+      "known_tokens": 5
+    },
+    {
+      "text": "card lagate hi gateway failed aa gaya",
+      "expected": "payment",
+      "predicted": "account",
+      "known_tokens": 4
+    }
+  ]
+}
