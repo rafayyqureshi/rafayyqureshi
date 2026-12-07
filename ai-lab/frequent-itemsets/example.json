@@ -1,0 +1,19 @@
+{
+  "baskets": [
+    [
+      "tea",
+      "milk"
+    ],
+    [
+      "tea",
+      "milk"
+    ],
+    [
+      "tea"
+    ],
+    [
+      "bread"
+    ]
+  ],
+  "min_support": 0.5
+}

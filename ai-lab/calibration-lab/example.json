@@ -1,0 +1,17 @@
+{
+  "bins": 5,
+  "predictions": [
+    {
+      "probability": 0.2,
+      "label": 0
+    },
+    {
+      "probability": 0.9,
+      "label": 1
+    },
+    {
+      "probability": 1,
+      "label": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "budget": 10,
+  "passages": [
+    {
+      "id": "a",
+      "tokens": 6,
+      "value": 9
+    },
+    {
+      "id": "b",
+      "tokens": 5,
+      "value": 8
+    },
+    {
+      "id": "c",
+      "tokens": 5,
+      "value": 8
+    }
+  ]
+}

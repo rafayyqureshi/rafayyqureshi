@@ -25,6 +25,8 @@ These are original frontend concepts with working browser interactions and illus
 
 ### Software & AI projects
 
+**[AI Engineering Lab](ai-lab/)** · 20 runnable Python projects in retrieval, LLM evaluation, applied ML and model monitoring. Start with [Roman Urdu Router](ai-lab/roman-urdu-router/), [Evidence Search](ai-lab/evidence-search/), [Retrieval Scorecard](ai-lab/retrieval-scorecard/) or [Drift Watch](ai-lab/drift-watch/). Each project has example data, a tested CLI and documented trade-offs.
+
 | Project | What it demonstrates | Status |
 | --- | --- | --- |
 | [EmotionSense](https://github.com/rafayyqureshi/EmotionSense) | Flask API, CSV validation, explicit inference sources and 33 automated tests | Tested development prototype |

@@ -1,0 +1,22 @@
+{
+  "fp_cost": 1,
+  "fn_cost": 4,
+  "predictions": [
+    {
+      "score": 0.9,
+      "label": 1
+    },
+    {
+      "score": 0.8,
+      "label": 0
+    },
+    {
+      "score": 0.5,
+      "label": 1
+    },
+    {
+      "score": 0.2,
+      "label": 0
+    }
+  ]
+}

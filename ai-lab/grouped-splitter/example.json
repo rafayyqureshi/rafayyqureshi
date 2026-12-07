@@ -1,0 +1,17 @@
+{
+  "test_fraction": 0.5,
+  "records": [
+    {
+      "id": "a",
+      "group": "cust-1"
+    },
+    {
+      "id": "b",
+      "group": "cust-1"
+    },
+    {
+      "id": "c",
+      "group": "cust-2"
+    }
+  ]
+}

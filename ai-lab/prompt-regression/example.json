@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "id": "extract",
+      "output": "{\"topic\":\"shipping\"}",
+      "json": {
+        "topic": "shipping"
+      }
+    },
+    {
+      "id": "summary",
+      "output": "Ask later",
+      "contains": [
+        "delivery"
+      ],
+      "excludes": [
+        "invented"
+      ]
+    }
+  ]
+}

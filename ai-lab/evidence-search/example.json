@@ -1,0 +1,17 @@
+{
+  "query": "refund receipt",
+  "documents": [
+    {
+      "id": "shipping",
+      "text": "Shipping takes three days."
+    },
+    {
+      "id": "returns",
+      "text": "A refund requires a receipt."
+    },
+    {
+      "id": "payments",
+      "text": "A receipt follows payment."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "training": [
+    {
+      "label": "delivery",
+      "text": "parcel kab aaega tracking chahiye"
+    },
+    {
+      "label": "delivery",
+      "text": "order dispatch kahan hai"
+    },
+    {
+      "label": "refund",
+      "text": "paisa wapas refund chahiye"
+    },
+    {
+      "label": "refund",
+      "text": "payment cancel refund karo"
+    }
+  ],
+  "text": "mera paisa wapas karo"
+}

@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "p1": "Delivery\n takes two days."
+  },
+  "citations": [
+    {
+      "source": "p1",
+      "quote": "Delivery takes two days."
+    },
+    {
+      "source": "p1",
+      "quote": "Delivery takes one day."
+    },
+    {
+      "source": "p2",
+      "quote": ""
+    }
+  ]
+}

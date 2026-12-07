@@ -1,0 +1,30 @@
+{
+  "query": [
+    1,
+    0
+  ],
+  "k": 2,
+  "vectors": [
+    {
+      "id": "opposite",
+      "vector": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "same",
+      "vector": [
+        4,
+        0
+      ]
+    },
+    {
+      "id": "diagonal",
+      "vector": [
+        1,
+        1
+      ]
+    }
+  ]
+}
