@@ -1,0 +1,12 @@
+{
+  "python": "3.12.16",
+  "sqlite": "3.53.1",
+  "documents": 1000,
+  "queries": 100,
+  "top1_correct": 100,
+  "build_ms": 36.59,
+  "unchanged_scan_ms": 30.63,
+  "unchanged_documents": 1000,
+  "median_query_ms": 1.086,
+  "p95_query_ms": 1.316
+}
