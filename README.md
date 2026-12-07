@@ -1,10 +1,31 @@
-<img src="assets/profile-banner.svg" alt="Muhammad Rafay Qureshi — Software Engineer, Full-Stack Development and AI Integrations" width="100%" />
+<img src="https://raw.githubusercontent.com/rafayyqureshi/rafayyqureshi/main/assets/profile-banner.svg" width="100%" alt="Rafay Qureshi · Software engineer in Pakistan · Applied ML and full-stack development" />
 
-I build business websites, web applications and practical AI integrations. I'm a software engineer based in Pakistan with **4+ years of hands-on project experience**.
+I build software for messy inputs, from Roman Urdu support messages to vessel position reports. My work spans Python APIs, model evaluation and web interfaces.
 
-**Start here:** [Portfolio & project source](https://github.com/rafayyqureshi/rafay-portfolio) · [Selected software projects](#software--ai-projects)
+[Engineering portfolio](https://github.com/rafayyqureshi/rafay-portfolio) · [AI Engineering Lab](https://github.com/rafayyqureshi/rafayyqureshi/tree/main/ai-lab)
 
-### Featured interfaces
+## Featured case study · Routing Roman Urdu support tickets
+
+A customer writes *“mera paisa waapis bhej do.”* The intended queue is refunds. My word-based classifier picked account. That spelling variant is one of five errors you can inspect in the evaluation.
+
+| Evaluation on 24 synthetic tickets | Correct | Macro-F1 |
+| --- | ---: | ---: |
+| Majority-class baseline | 6 / 24 | 0.100 |
+| Multinomial Naive Bayes | **19 / 24** | **0.792** |
+
+The four queues cover account, delivery, payment and refunds. Train and test tickets are published alongside the code. The benchmark runs offline with Python’s standard library.
+
+[Read the case study](https://github.com/rafayyqureshi/rafayyqureshi/tree/main/ai-lab/roman-urdu-router) · [Inspect the five errors](https://github.com/rafayyqureshi/rafayyqureshi/blob/main/ai-lab/roman-urdu-router/results.json) · [Run the benchmark](https://github.com/rafayyqureshi/rafayyqureshi/blob/main/ai-lab/roman-urdu-router/benchmark.py)
+
+## Selected engineering work
+
+| Project | What to inspect |
+| --- | --- |
+| [AIS Stream](https://github.com/rafayyqureshi/aisstream) | Trace vessel telemetry through a Flask API into trajectories and collision-risk calculations. |
+| [EmotionSense](https://github.com/rafayyqureshi/EmotionSense) | Inspect CSV validation, inference sources and the API test suite. |
+| [Evidence Search](https://github.com/rafayyqureshi/rafayyqureshi/tree/main/ai-lab/evidence-search) | Follow a BM25 query from token counts to ranked, passage IDs. |
+
+## Interface work
 
 <table>
 <tr>
@@ -21,33 +42,6 @@ Reporting periods, interactive charts and subscription search.
 </tr>
 </table>
 
-These are original frontend concepts with working browser interactions and illustrative data.
+Both interfaces use illustrative data. The [full portfolio](https://github.com/rafayyqureshi/rafay-portfolio) includes more screens and project source.
 
-### Software & AI projects
-
-**[AI Engineering Lab](ai-lab/)** · 20 runnable Python projects in retrieval, LLM evaluation, applied ML and model monitoring. Start with [Roman Urdu Router](ai-lab/roman-urdu-router/), [Evidence Search](ai-lab/evidence-search/), [Retrieval Scorecard](ai-lab/retrieval-scorecard/) or [Drift Watch](ai-lab/drift-watch/). Each project has example data, a tested CLI and documented trade-offs.
-
-| Project | What it demonstrates | Status |
-| --- | --- | --- |
-| [EmotionSense](https://github.com/rafayyqureshi/EmotionSense) | Flask API, CSV validation, explicit inference sources and 33 automated tests | Tested development prototype |
-| [AIS Stream](https://github.com/rafayyqureshi/aisstream) | Flask APIs, vessel telemetry, trajectory views and collision-risk calculations | Development prototype |
-| [EmotionSense2](https://github.com/rafayyqureshi/EmotionSense2) | Streamlit interface, BERT/GPT training and model comparison | ML research workspace |
-| [Portfolio](https://github.com/rafayyqureshi/rafay-portfolio) | Responsive design, real website captures and seven interactive concepts | Personal portfolio |
-
-**More interface work:** [Aether writing studio](https://github.com/rafayyqureshi/aether-writing-studio) · [Haven property search](https://github.com/rafayyqureshi/haven-property-search) · [Flowboard task board](https://github.com/rafayyqureshi/flowboard-workspace)
-
-### What I can help you build
-
-- **Business websites & online stores** — clear, responsive interfaces and practical ecommerce workflows.
-- **Web apps & dashboards** — frontend development, APIs and database-backed features.
-- **AI integrations & automation** — useful assistants, model APIs and workflow tools.
-
-**Toolkit:** React · Next.js · Node.js · Python · PostgreSQL · WordPress · JavaScript
-
-### Website previews
-
-[Creventa](https://creventa.com/) · [Kokobeo](https://kokobeo.com/) · [BuyCondo.sg](https://buycondo.sg/)
-
-Current public-site captures are included in the portfolio. Live websites may include later work by other contributors; client source code is not republished here.
-
-Open to freelance projects and remote opportunities. I focus on clear communication, maintainable code and software that solves a useful business problem.
+Open to software engineering roles and freelance projects.
