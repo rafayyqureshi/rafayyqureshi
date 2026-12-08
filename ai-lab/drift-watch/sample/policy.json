@@ -1,0 +1,6 @@
+{
+  "features": {"latency_ms": [100, 250], "confidence": [0.5, 0.9]},
+  "min_present": 20,
+  "psi_threshold": 0.2,
+  "missing_increase": 0.1
+}

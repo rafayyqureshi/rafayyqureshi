@@ -12,13 +12,18 @@ def run(data):
         raise ValueError("both windows need observations")
     if edges != sorted(set(edges)) or not all(map(isfinite, [*edges, *baseline, *current])):
         raise ValueError("edges must increase and all values must be finite")
-    buckets = range(len(edges) + 1)
     first = Counter(bisect_right(edges, value) for value in baseline)
     second = Counter(bisect_right(edges, value) for value in current)
+    return score_counts(first, second, len(baseline), len(current), len(edges) + 1)
+
+
+def score_counts(first, second, baseline_size, current_size, bucket_count):
+    """Compute PSI from histogram counts using a half-count pseudocount."""
+    buckets = range(bucket_count)
     rows = []
     for index in buckets:
-        expected = (first[index] + 0.5) / (len(baseline) + 0.5 * len(buckets))
-        observed = (second[index] + 0.5) / (len(current) + 0.5 * len(buckets))
+        expected = (first[index] + 0.5) / (baseline_size + 0.5 * len(buckets))
+        observed = (second[index] + 0.5) / (current_size + 0.5 * len(buckets))
         rows.append({"bucket": index, "expected": expected, "observed": observed,
                      "psi": (observed - expected) * log(observed / expected)})
     return {"psi": sum(row["psi"] for row in rows), "buckets": rows}
