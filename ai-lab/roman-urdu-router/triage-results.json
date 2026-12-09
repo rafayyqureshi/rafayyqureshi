@@ -1,0 +1,289 @@
+{
+  "held_out": {
+    "total": 24,
+    "routed": 11,
+    "correct_auto_routes": 10,
+    "review_required_cases": 0,
+    "correctly_deferred": 0,
+    "coverage": 0.4583333333333333,
+    "accuracy_among_routed": 0.9090909090909091,
+    "outcomes": [
+      {
+        "id": "test-1",
+        "expected": "delivery",
+        "queue": "delivery",
+        "reasons": []
+      },
+      {
+        "id": "test-2",
+        "expected": "delivery",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-3",
+        "expected": "delivery",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-4",
+        "expected": "delivery",
+        "queue": "account",
+        "reasons": []
+      },
+      {
+        "id": "test-5",
+        "expected": "delivery",
+        "queue": "delivery",
+        "reasons": []
+      },
+      {
+        "id": "test-6",
+        "expected": "delivery",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-7",
+        "expected": "refund",
+        "queue": "refund",
+        "reasons": []
+      },
+      {
+        "id": "test-8",
+        "expected": "refund",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-9",
+        "expected": "refund",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-10",
+        "expected": "refund",
+        "queue": "refund",
+        "reasons": []
+      },
+      {
+        "id": "test-11",
+        "expected": "refund",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-12",
+        "expected": "refund",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-13",
+        "expected": "payment",
+        "queue": "payment",
+        "reasons": []
+      },
+      {
+        "id": "test-14",
+        "expected": "payment",
+        "queue": null,
+        "reasons": [
+          "limited_vocabulary",
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-15",
+        "expected": "payment",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-16",
+        "expected": "payment",
+        "queue": "payment",
+        "reasons": []
+      },
+      {
+        "id": "test-17",
+        "expected": "payment",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-18",
+        "expected": "payment",
+        "queue": null,
+        "reasons": [
+          "limited_vocabulary"
+        ]
+      },
+      {
+        "id": "test-19",
+        "expected": "account",
+        "queue": "account",
+        "reasons": []
+      },
+      {
+        "id": "test-20",
+        "expected": "account",
+        "queue": "account",
+        "reasons": []
+      },
+      {
+        "id": "test-21",
+        "expected": "account",
+        "queue": "account",
+        "reasons": []
+      },
+      {
+        "id": "test-22",
+        "expected": "account",
+        "queue": null,
+        "reasons": [
+          "limited_vocabulary",
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "test-23",
+        "expected": "account",
+        "queue": "account",
+        "reasons": []
+      },
+      {
+        "id": "test-24",
+        "expected": "account",
+        "queue": null,
+        "reasons": [
+          "weak_preference"
+        ]
+      }
+    ]
+  },
+  "challenge": {
+    "total": 12,
+    "routed": 4,
+    "correct_auto_routes": 4,
+    "review_required_cases": 8,
+    "correctly_deferred": 8,
+    "coverage": 0.3333333333333333,
+    "accuracy_among_routed": 1.0,
+    "outcomes": [
+      {
+        "id": "mixed-1",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "competing_requests"
+        ]
+      },
+      {
+        "id": "mixed-2",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "competing_requests"
+        ]
+      },
+      {
+        "id": "mixed-3",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "competing_requests"
+        ]
+      },
+      {
+        "id": "mixed-4",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "weak_preference",
+          "competing_requests"
+        ]
+      },
+      {
+        "id": "vague-1",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "limited_vocabulary",
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "vague-2",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "limited_vocabulary",
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "vague-3",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "limited_vocabulary",
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "vague-4",
+        "expected": "review",
+        "queue": null,
+        "reasons": [
+          "limited_vocabulary",
+          "weak_preference"
+        ]
+      },
+      {
+        "id": "single-1",
+        "expected": "delivery",
+        "queue": "delivery",
+        "reasons": []
+      },
+      {
+        "id": "single-2",
+        "expected": "refund",
+        "queue": "refund",
+        "reasons": []
+      },
+      {
+        "id": "single-3",
+        "expected": "payment",
+        "queue": "payment",
+        "reasons": []
+      },
+      {
+        "id": "single-4",
+        "expected": "account",
+        "queue": "account",
+        "reasons": []
+      }
+    ]
+  }
+}

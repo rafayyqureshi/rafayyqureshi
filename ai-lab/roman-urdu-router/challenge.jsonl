@@ -1,0 +1,12 @@
+{"id":"mixed-1","text":"parcel ki tracking chahiye aur password reset link expire ho gaya","expected":"review"}
+{"id":"mixed-2","text":"card se transaction decline ho gayi lekin courier ka tracking number bhi chahiye","expected":"review"}
+{"id":"mixed-3","text":"profile ka email change karna hai aur paisay wapas kar dein","expected":"review"}
+{"id":"mixed-4","text":"refund pending hai; otp dobara bhej dein","expected":"review"}
+{"id":"vague-1","text":"pls help","expected":"review"}
+{"id":"vague-2","text":"masla phir se","expected":"review"}
+{"id":"vague-3","text":"pehle wali baat","expected":"review"}
+{"id":"vague-4","text":"yeh kia scene hai yaar","expected":"review"}
+{"id":"single-1","text":"courier shipment ki tracking check karo","expected":"delivery"}
+{"id":"single-2","text":"meri payment wapas kar dein refund pending hai","expected":"refund"}
+{"id":"single-3","text":"debit card checkout par decline hua","expected":"payment"}
+{"id":"single-4","text":"login password reset ka link bhejein","expected":"account"}

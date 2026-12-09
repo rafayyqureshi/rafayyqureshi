@@ -9,29 +9,38 @@ def tokens(text):
     return re.findall(r"\w+", text.casefold())
 
 
-def run(data):
+def fit(training):
     classes = Counter()
     words = defaultdict(Counter)
-    for example in data["training"]:
+    for example in training:
         label = example["label"]
         classes[label] += 1
         words[label].update(tokens(example["text"]))
     if not classes:
         raise ValueError("provide at least one training example")
     vocabulary = set().union(*(set(count) for count in words.values()))
-    observed = [word for word in tokens(data["text"]) if word in vocabulary]
-    scores = {}
-    for label, count in classes.items():
-        denominator = sum(words[label].values()) + len(vocabulary)
-        scores[label] = math.log(count / classes.total()) + sum(
-            math.log((words[label][word] + 1) / denominator) for word in observed
-        )
-    maximum = max(scores.values())
-    weights = {label: math.exp(score - maximum) for label, score in scores.items()}
-    total = sum(weights.values())
-    return {"label": sorted(scores, key=lambda label: (-scores[label], label))[0],
-            "known_tokens": len(observed),
-            "probabilities": {label: value / total for label, value in sorted(weights.items())}}
+    denominators = {label: sum(counts.values()) + len(vocabulary) for label, counts in words.items()}
+
+    def predict(text):
+        observed = [word for word in tokens(text) if word in vocabulary]
+        scores = {}
+        for label, count in classes.items():
+            denominator = denominators[label]
+            scores[label] = math.log(count / classes.total()) + sum(
+                math.log((words[label][word] + 1) / denominator) for word in observed
+            )
+        maximum = max(scores.values())
+        weights = {label: math.exp(score - maximum) for label, score in scores.items()}
+        total = sum(weights.values())
+        return {"label": sorted(scores, key=lambda label: (-scores[label], label))[0],
+                "known_tokens": len(observed),
+                "probabilities": {label: value / total for label, value in sorted(weights.items())}}
+
+    return predict
+
+
+def run(data):
+    return fit(data["training"])(data["text"])
 
 
 if __name__ == "__main__":
