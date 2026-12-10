@@ -1,177 +1,37 @@
 "use strict";
-const $ = id => document.getElementById(id);
-const stage = $("stage"), chat = $("chat"), result = $("result"), status = $("status");
-let engine = null, loading = false, busy = false, generation = 0, speechId = 0;
-let recognition = null, activeTimer = null, notes = [], history = [];
-const voices = window.speechSynthesis;
-const lang = () => $("language").value;
-const name = () => $("avatar").value === "female" ? "Ayla" : "Zayn";
-const strings = {
-"en-US": {hello:"Hi! I am your virtual assistant. Try a command below, or enable the experimental local AI for open conversation.", calc:"The answer is ", note:"I added your note to this session.", timer:"I started your timer.", done:"Your timer is finished.", cancel:"Timer cancelled.", draw:"Here is your requested shape.", time:"The local time is ", help:"Try: calculate 25 * 8, note: call Ali, timer 10 seconds, draw circle, or time.", invalid:"That value is invalid or out of range.", offline:"I can run the example commands now. Enable the local AI engine for general conversation.", error:"The local model could not answer. The built-in commands still work.", examples:["calculate 25 * 8","note: plan a project","timer 10 seconds","draw triangle","time"]},
-"ur-PK": {hello:"السلام علیکم! میں آپ کا ورچوئل اسسٹنٹ ہوں۔ نیچے دیے گئے کمانڈز آزمائیں یا مقامی اے آئی فعال کریں۔", calc:"جواب ہے ", note:"آپ کا نوٹ شامل کر دیا ہے۔", timer:"ٹائمر شروع کر دیا ہے۔",done:"آپ کا ٹائمر مکمل ہو گیا ہے۔",cancel:"ٹائمر روک دیا گیا ہے۔",draw:"یہ رہی آپ کی مطلوبہ شکل۔",time:"مقامی وقت ہے ",help:"حساب ۲۵ * ۸، نوٹ ملاقات، ٹائمر ۱۰ سیکنڈ، بناؤ دائرہ یا وقت آزمائیں۔",invalid:"یہ عدد درست نہیں ہے۔",offline:"ابھی میں مثالوں والے کمانڈز چلا سکتا ہوں۔ عام گفتگو کے لیے مقامی اے آئی فعال کریں۔",error:"مقامی ماڈل جواب نہیں دے سکا۔ بنیادی کمانڈز دستیاب ہیں۔",examples:["حساب ۲۵ * ۸","نوٹ ملاقات کل","ٹائمر ۱۰ سیکنڈ","بناؤ دائرہ","وقت"]},
-"hi-IN": {hello:"नमस्ते! मैं आपका वर्चुअल असिस्टेंट हूँ। नीचे दिए गए कमांड आज़माएँ या स्थानीय एआई चालू करें।",calc:"जवाब है ",note:"आपका नोट जोड़ दिया गया है।",timer:"टाइमर शुरू हो गया है।",done:"आपका टाइमर पूरा हो गया है।",cancel:"टाइमर रोक दिया गया है।",draw:"यह रही आपकी चुनी हुई आकृति।",time:"स्थानीय समय है ",help:"गणना २५ * ८, नोट बैठक, टाइमर १० सेकंड, बनाओ वृत्त या समय आज़माएँ।",invalid:"यह संख्या मान्य नहीं है।",offline:"अभी दिए गए कमांड चल सकते हैं। सामान्य बातचीत के लिए स्थानीय एआई चालू करें।",error:"स्थानीय मॉडल जवाब नहीं दे सका। मूल कमांड अभी भी उपलब्ध हैं।",examples:["गणना २५ * ८","नोट कल की बैठक","टाइमर १० सेकंड","बनाओ वृत्त","समय"]}
+const $=id=>document.getElementById(id), stage=$("stage"), chat=$("chat"), result=$("result"), synth=window.speechSynthesis;
+let notes=[],history=[],actions=[],timer=null,rec=null,engine=null,loading=false,busy=false,epoch=0,speechId=0,lastReply="";
+const lang=()=>$("language").value, avatar=()=>$("avatar").value==="female"?"Ayla":"Zayn";
+const words={
+"en-US":{hello:"Hi! I am your virtual assistant. Try a command to see me work, or enable the local AI model for general conversation.",calc:"The answer is ",note:"I saved your note.",timer:"Your timer has started.",done:"Your timer is finished.",draw:"Here is the shape you requested.",diagram:"I created your flowchart.",chart:"Here is your chart.",time:"The device time is ",help:"Try any example below. I can calculate, save notes, draw shapes, make charts and flowcharts, and run a timer.",invalid:"That input is invalid or outside the supported range.",offline:"Command mode is ready. Enable local AI for open conversation, or try one of the examples.",error:"The local AI model did not return an answer. The built-in commands still work.",examples:["calculate 25 * 8","note: Plan a project","timer 10 seconds","draw triangle","diagram: Input > Model > Output","chart: 12, 25, 18, 35","time"]},
+"ur-PK":{hello:"\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u06cc\u06a9\u0645! \u0645\u06cc\u06ba \u0622\u067e \u06a9\u0627 \u0648\u0631\u0686\u0648\u0626\u0644 \u0627\u0633\u0633\u0679\u0646\u0679 \u06c1\u0648\u06ba\u06d4",calc:"\u062c\u0648\u0627\u0628 \u06c1\u06d2 ",note:"\u0622\u067e \u06a9\u0627 \u0646\u0648\u0679 \u0645\u062d\u0641\u0648\u0638 \u06c1\u0648 \u06af\u06cc\u0627\u06d4",timer:"\u0679\u0627\u0626\u0645\u0631 \u0634\u0631\u0648\u0639 \u06c1\u0648 \u06af\u06cc\u0627\u06d4",done:"\u0679\u0627\u0626\u0645\u0631 \u0645\u06a9\u0645\u0644 \u06c1\u0648 \u06af\u06cc\u0627\u06d4",draw:"\u06cc\u06c1 \u0631\u06c1\u06cc \u0622\u067e \u06a9\u06cc \u0634\u06a9\u0644\u06d4",diagram:"\u062e\u0627\u06a9\u06c1 \u062a\u06cc\u0627\u0631 \u06c1\u06d2\u06d4",chart:"\u0686\u0627\u0631\u0679 \u062a\u06cc\u0627\u0631 \u06c1\u06d2\u06d4",time:"\u0645\u0642\u0627\u0645\u06cc \u0648\u0642\u062a \u06c1\u06d2 ",help:"\u0646\u06cc\u0686\u06d2 \u062f\u06cc \u06af\u0626\u06cc \u0645\u062b\u0627\u0644\u06cc\u06ba \u0622\u0632\u0645\u0627\u0626\u06cc\u06ba\u06d4",invalid:"\u06cc\u06c1 \u062f\u0631\u0633\u062a \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4",offline:"\u0639\u0627\u0645 \u06af\u0641\u062a\u06af\u0648 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0645\u0642\u0627\u0645\u06cc \u0627\u06d2 \u0622\u0626\u06cc \u0641\u0639\u0627\u0644 \u06a9\u0631\u06cc\u06ba\u06d4",error:"\u0645\u0642\u0627\u0645\u06cc \u0645\u0627\u0688\u0644 \u062c\u0648\u0627\u0628 \u0646\u06c1\u06cc\u06ba \u062f\u06d2 \u0633\u06a9\u0627\u06d4",examples:["\u062d\u0633\u0627\u0628 \u06f2\u06f5 * \u06f8","\u0646\u0648\u0679 \u0645\u0644\u0627\u0642\u0627\u062a \u06a9\u0644","\u0679\u0627\u0626\u0645\u0631 \u06f1\u06f0 \u0633\u06cc\u06a9\u0646\u0688","\u0628\u0646\u0627\u0624 \u062f\u0627\u0626\u0631\u06c1","\u062e\u0627\u06a9\u06c1: \u0688\u06cc\u0679\u0627 > \u0645\u0627\u0688\u0644 > \u0646\u062a\u06cc\u062c\u06c1","\u0686\u0627\u0631\u0679: \u06f1\u06f2, \u06f2\u06f5, \u06f1\u06f8","\u0648\u0642\u062a"]},
+"hi-IN":{hello:"\u0928\u092e\u0938\u094d\u0924\u0947! \u092e\u0948\u0902 \u0906\u092a\u0915\u093e \u0935\u0930\u094d\u091a\u0941\u0905\u0932 \u0905\u0938\u093f\u0938\u094d\u091f\u0947\u0902\u091f \u0939\u0942\u0901\u0964",calc:"\u091c\u0935\u093e\u092c \u0939\u0948 ",note:"\u0906\u092a\u0915\u093e \u0928\u094b\u091f \u0938\u0947\u0935 \u0939\u094b \u0917\u092f\u093e\u0964",timer:"\u091f\u093e\u0907\u092e\u0930 \u0936\u0941\u0930\u0942 \u0939\u094b \u0917\u092f\u093e\u0964",done:"\u091f\u093e\u0907\u092e\u0930 \u092a\u0942\u0930\u093e \u0939\u094b \u0917\u092f\u093e\u0964",draw:"\u092f\u0939 \u0930\u0939\u0940 \u0906\u092a\u0915\u0940 \u0906\u0915\u0943\u0924\u093f\u0964",diagram:"\u0906\u0930\u0947\u0916 \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0964",chart:"\u091a\u093e\u0930\u094d\u091f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0964",time:"\u0938\u094d\u0925\u093e\u0928\u0940\u092f \u0938\u092e\u092f \u0939\u0948 ",help:"\u0928\u0940\u091a\u0947 \u0926\u093f\u090f \u0917\u090f \u0909\u0926\u093e\u0939\u0930\u0923 \u0906\u091c\u093c\u092e\u093e\u090f\u0901\u0964",invalid:"\u092f\u0939 \u092e\u093e\u0928 \u0938\u0939\u0940 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964",offline:"\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u092c\u093e\u0924\u091a\u0940\u0924 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u0925\u093e\u0928\u0940\u092f \u090f\u0906\u0908 \u091a\u093e\u0932\u0942 \u0915\u0930\u0947\u0902\u0964",error:"\u0938\u094d\u0925\u093e\u0928\u0940\u092f \u092e\u0949\u0921\u0932 \u091c\u0935\u093e\u092c \u0928\u0939\u0940\u0902 \u0926\u0947 \u0938\u0915\u093e\u0964",examples:["\u0917\u0923\u0928\u093e \u0968\u096b * \u096e","\u0928\u094b\u091f \u0915\u0932 \u0915\u0940 \u092c\u0948\u0920\u0915","\u091f\u093e\u0907\u092e\u0930 \u0967\u0966 \u0938\u0947\u0915\u0902\u0921","\u092c\u0928\u093e\u0913 \u0935\u0943\u0924\u094d\u0924","\u0906\u0930\u0947\u0916: \u0921\u0947\u091f\u093e > \u092e\u0949\u0921\u0932 > \u092a\u0930\u093f\u0923\u093e\u092e","\u091a\u093e\u0930\u094d\u091f: \u0967\u0968, \u0968\u096b, \u0967\u096e","\u0938\u092e\u092f"]}
 };
-const t = key => strings[lang()][key];
-function setStatus(message) {status.textContent=message;}
-function addMessage(who, value) {
-  const box = document.createElement("div");
-  box.className = "message "+(who==="user"?"user":"");
-  const label=document.createElement("b");label.textContent=who==="user"?"You":name();
-  const body=document.createElement("span");body.dir="auto";body.textContent=value;
-  box.append(label,body);chat.append(box);chat.scrollTop=chat.scrollHeight;
-}
-function cancelSpeech(){
-  speechId++; if(voices) voices.cancel();stage.classList.remove("speaking");
-}
-function refreshVoices(){
-  const select=$("voice"),old=select.value;
-  select.replaceChildren(new Option("Automatic",""));
-  const list=(voices?voices.getVoices():[]).filter(v=>v.lang.toLowerCase().split("-")[0]===lang().split("-")[0]);
-  list.forEach(v=>select.add(new Option(v.name+" ("+v.lang+")",v.voiceURI)));
-  if(list.some(v=>v.voiceURI===old))select.value=old;
-  $("voice-note").textContent=list.length?list.length+" matching device voice(s). Select the voice you prefer; character selection does not imply a voice gender. Mouth motion is approximate.":"No matching voice detected yet. Speech may be unavailable or use a system fallback; typed replies always work.";
-}
-function speak(text){
-  cancelSpeech();
-  if(!voices || !$("speak").checked || typeof SpeechSynthesisUtterance==="undefined") return;
-  const available=voices.getVoices();
-  const matching=available.filter(v=>v.lang.toLowerCase().split("-")[0]===lang().split("-")[0]);
-  if(available.length && !matching.length){setStatus("Text reply · voice unavailable");return;}
-  const u=new SpeechSynthesisUtterance(text);
-  const chosen=matching.find(v=>v.voiceURI===$("voice").value)||matching[0];
-  u.lang=lang();if(chosen)u.voice=chosen;u.rate=.95;
-  const id=speechId;
-  u.onstart=()=>{if(id===speechId){stage.classList.add("speaking");setStatus("Speaking");}};
-  const finish=message=>{if(id===speechId){stage.classList.remove("speaking");setStatus(message);}};
-  u.onend=()=>finish("Ready");u.onerror=()=>finish("Voice unavailable · text ready");
-  try{voices.speak(u);}catch{finish("Voice unavailable · text ready");}
-}
-function reply(text){addMessage("assistant",text);speak(text);}
-function show(value,label) {
-  result.replaceChildren();
-  const wrap=document.createElement("div"), caption=document.createElement("small"), strong=document.createElement("strong");
-  caption.textContent=label;strong.textContent=value;wrap.append(caption,document.createElement("br"),strong);result.append(wrap);
-}
-function receipt(type){$("receipt").textContent="Action: "+type+" · "+new Date().toLocaleTimeString()+" · ran locally";}
-function renderNotes(){
-  $("notes").replaceChildren();
-  notes.forEach(n=>{const li=document.createElement("li");li.dir="auto";li.textContent=n;$("notes").append(li);});
-}
-function drawShape(shape){
-  const ns="http://www.w3.org/2000/svg";const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 100 100");
-  const tag=shape==="circle"?"circle":shape==="square"?"rect":"polygon";
-  const el=document.createElementNS(ns,tag);
-  const attrs=shape==="circle"?{cx:50,cy:50,r:35}:shape==="square"?{x:15,y:15,width:70,height:70}:{points:"50,10 90,85 10,85"};
-  Object.entries({...attrs,fill:"#79ead7",stroke:"#bdf9ef","stroke-width":2}).forEach(([k,v])=>el.setAttribute(k,String(v)));
-  svg.append(el);const label=document.createElement("div");label.textContent=shape;result.replaceChildren(svg,label);
-}
-function cancelTimer(notify=false){
-  if(!activeTimer)return;
-  clearInterval(activeTimer.interval);
-  activeTimer.label.textContent="Cancelled";activeTimer.button.disabled=true;
-  activeTimer=null;if(notify)reply(t("cancel"));
-}
-function startTimer(seconds){
-  cancelTimer();const end=Date.now()+seconds*1000;
-  const label=document.createElement("strong"),button=document.createElement("button");
-  button.type="button";button.textContent="Cancel timer";
-  result.replaceChildren(label,button);
-  const timer={label,button,interval:null};
-  activeTimer=timer;button.onclick=()=>{if(activeTimer===timer)cancelTimer(true);};
-  const tick=()=>{
-    const remain=Math.max(0,Math.ceil((end-Date.now())/1000));
-    label.textContent=Math.floor(remain/60)+":"+String(remain%60).padStart(2,"0");
-    if(remain===0){clearInterval(timer.interval);button.disabled=true;if(activeTimer===timer){activeTimer=null;addMessage("assistant",t("done"));if(!busy && !stage.classList.contains("speaking") && !recognition)speak(t("done"));}}
-  };
-  tick();timer.interval=setInterval(tick,200);
-}
-function setBusy(value){
-  busy=value;$("send").disabled=value;$("mic").disabled=value;
-  $("examples").querySelectorAll("button").forEach(b=>b.disabled=value);
-}
-async function run(input) {
-  input=input.trim();if(!input||busy||input.length>1000)return;
-  cancelSpeech();addMessage("user",input);
-  const command=globalThis.Awaaz.parseCommand(input);
-  switch(command.type){
-    case "calculation":show(String(command.result),command.expression);receipt("calculation");reply(t("calc")+command.result);break;
-    case "note":if(notes.length>=100){reply(t("invalid"));break;}notes.push(command.value);renderNotes();show(String(notes.length),"Session notes");receipt("note");reply(t("note"));break;
-    case "timer":startTimer(command.seconds);receipt("timer");reply(t("timer"));break;
-    case "drawing":drawShape(command.shape);receipt("drawing");reply(t("draw"));break;
-    case "time":{const value=new Date().toLocaleTimeString(lang());show(value,"Device time");receipt("time");reply(t("time")+value);break;}
-    case "help":reply(t("help"));break;
-    case "invalid":reply(t("invalid"));break;
-    default:{
-      if(!engine){reply(t("offline"));break;}
-      const id=++generation;setBusy(true);setStatus("Thinking locally");
-      try{
-        const messages=[{role:"system",content:"You are a concise virtual assistant named "+name()+". Reply in "+({"en-US":"English","ur-PK":"Urdu or Roman Urdu matching the user","hi-IN":"Hindi"}[lang()])+". You cannot operate the user's computer, access files or perform external actions. Do not claim to have executed an action. For simple actions, suggest the explicit commands: calculate 25 * 8, note: text, timer 10 seconds, draw circle, time."},...history.slice(-6),{role:"user",content:input}];
-        const response=await engine.chat.completions.create({messages,max_tokens:220,temperature:.5});
-        if(id!==generation)return;
-        const text=String(response.choices?.[0]?.message?.content||"").trim();
-        if(!text)throw Error("Empty reply");
-        history.push({role:"user",content:input},{role:"assistant",content:text});history=history.slice(-6);
-        setStatus("Ready");reply(text);
-      }catch{if(id===generation){setStatus("Local model error");reply(t("error"));}}
-      finally{if(id===generation)setBusy(false);}
-    }
-  }
-}
-function stopAll(){
-  cancelSpeech();generation++;
-  if(recognition){try{recognition.abort();}catch{} recognition=null;}
-  if(engine&&busy){try{engine.interruptGenerate();}catch{}}
-  setBusy(false);cancelTimer();setStatus(loading?"Model download in progress":"Ready");
-}
-function examples(){
-  $("examples").replaceChildren();
-  for(const example of t("examples")){
-    const button=document.createElement("button");button.type="button";button.textContent=example;
-    button.disabled=busy;button.onclick=()=>run(example);$("examples").append(button);
-  }
-}
-$("form").addEventListener("submit",e=>{e.preventDefault();const input=$("prompt").value;$("prompt").value="";run(input);});
-$("avatar").addEventListener("change",()=>{stage.classList.toggle("female",$("avatar").value==="female");stage.classList.toggle("male",$("avatar").value==="male");});
-$("language").addEventListener("change",()=>{stopAll();history=[];refreshVoices();examples();addMessage("assistant",t("hello"));});
-$("speak").onchange=()=>{if(!$("speak").checked)cancelSpeech();};
-$("stop").onclick=stopAll;
-$("clear-chat").onclick=()=>{stopAll();history=[];chat.replaceChildren();addMessage("assistant",t("hello"));};
-$("clear-notes").onclick=()=>{notes=[];renderNotes();};
-$("export").onclick=()=>{
-  const blob=new Blob([JSON.stringify(notes,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="awaaz-notes.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-if(voices)voices.addEventListener("voiceschanged",refreshVoices);
-stage.addEventListener("pointermove",e=>{
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const r=stage.getBoundingClientRect(),x=Math.max(-2.5,Math.min(2.5,(e.clientX-r.left-r.width/2)/35)),y=Math.max(-1.6,Math.min(1.6,(e.clientY-r.top-r.height/2)/50));
-  stage.querySelector(".pupil").style.transform="translate("+x+"px,"+y+"px)";
-});
-stage.addEventListener("pointerleave",()=>{stage.querySelector(".pupil").style.transform="";});
-$("mic").onclick=()=>{
-  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SpeechRecognition){setStatus("Microphone recognition unavailable; please type");return;}
-  if(recognition){try{recognition.abort();}catch{}recognition=null;setStatus("Ready");return;}
-  if(!confirm("Your browser may send audio to its speech provider. Continue? You can review the transcript before sending."))return;
-  cancelSpeech();const r=new SpeechRecognition();recognition=r;r.lang=lang();r.continuous=false;r.interimResults=false;
-  r.onstart=()=>{if(recognition===r)setStatus("Listening");};
-  r.onresult=e=>{if(recognition===r){$("prompt").value=Array.from(e.results).map(x=>x[0].transcript).join(" ");$("prompt").focus();setStatus("Review transcript, then Send");}};
-  r.onerror=e=>{if(recognition===r){recognition=null;setStatus("Microphone: "+e.error+" · type instead");}};
-  r.onend=()=>{if(recognition===r){recognition=null;if(status.textContent==="Listening")setStatus("Ready");}};
-  try{r.start();}catch{recognition=null;setStatus("Could not start microphone");}
-};
-$("load-ai").onclick=async()=>{
-  if(loading||engine)return;
-  if(!window.isSecureContext||!navigator.gpu){$("ai-note").textContent="A secure context and WebGPU-compatible device are required. Use the command mode instead.";return;}
-  if(!confirm("This experimental mode loads third-party WebLLM code and downloads a large model to your device. This can use substantial data, storage and GPU memory. No paid API is used. Continue?"))return;
-  loading=true;$("load-ai").disabled=true;$("ai-note").textContent="Loading runtime and model. Keep this tab open.";
-  try{
-    const mod=await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
-    engine=await mod.CreateMLCEngine("Qwen2.5-1.5B-Instruct-q4f32_1-MLC",{initProgressCallback:p=>{$("ai-note").textContent=p.text||"Preparing local model";}});
-    $("ai-note").textContent="Local model loaded. Responses are generated on this device; factual accuracy and language quality vary.";
-    $("load-ai").textContent="Local AI enabled";
-    setStatus("Local AI ready");
-  }catch(e){$("ai-note").textContent="Model could not load: "+String(e?.message||e).slice(0,180)+". Commands still work.";$("load-ai").disabled=false;}
-  finally{loading=false;}
-};
-refreshVoices();examples();addMessage("assistant",t("hello"));
+const t=k=>words[lang()][k];
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function state(message,mode){$("status").textContent=message;stage.classList.remove("speaking","listening","thinking","word-round","word-wide");if(mode)stage.classList.add(mode);}
+function message(who,text){const b=el("div",undefined,"message"+(who==="user"?" user":"")),s=el("span",text);s.dir="auto";b.append(el("b",who==="user"?"You":avatar()),s);chat.append(b);chat.scrollTop=chat.scrollHeight;}
+function stopSpeech(){speechId++;if(synth)synth.cancel();stage.classList.remove("speaking","word-round","word-wide");}
+function matchingVoices(){return synth?synth.getVoices().filter(v=>v.lang.toLowerCase().split("-")[0]===lang().split("-")[0]):[];}
+function refreshVoices(){const sel=$("voice"),old=sel.value,list=matchingVoices();sel.replaceChildren(new Option("Automatic",""));list.forEach(v=>sel.add(new Option(v.name+" ("+v.lang+")",v.voiceURI)));if(list.some(v=>v.voiceURI===old))sel.value=old;$("voice-note").textContent=list.length?list.length+" matching device voice(s). Mouth animation is approximate; character choice does not set voice gender.":"No matching device voice detected. Install a language voice or use text. Mouth animation is approximate.";}
+function speak(text){stopSpeech();if(!synth||!$("speak").checked||!window.SpeechSynthesisUtterance)return;const list=matchingVoices();if(!list.length){state("Text ready / voice unavailable");return;}const u=new SpeechSynthesisUtterance(text),id=speechId;u.lang=lang();u.voice=list.find(v=>v.voiceURI===$("voice").value)||list[0];u.rate=.96;u.onstart=()=>{if(id===speechId)state("Speaking","speaking");};u.onboundary=e=>{if(id!==speechId)return;stage.classList.remove("word-round","word-wide");const word=text.slice(e.charIndex).split(/\s/)[0]||"";if(/[ou\u0648\u094b\u0941]/iu.test(word))stage.classList.add("word-round");else if(/[aei\u0627\u06cc\u093e\u0940]/iu.test(word))stage.classList.add("word-wide");};u.onend=()=>{if(id===speechId)state("Ready");};u.onerror=()=>{if(id===speechId)state("Voice unavailable / text ready");};try{synth.speak(u);}catch{state("Voice unavailable / text ready");}}
+function reply(text){lastReply=text;message("assistant",text);speak(text);}
+function show(value,label){result.replaceChildren(el("small",label),el("div",String(value),"result-value"));}
+function receipt(c){actions.push({at:new Date().toISOString(),...(c.type==="note"?{type:"note"}:c)});if(actions.length>100)actions.shift();$("receipt").textContent="Completed locally: "+c.type+" / "+new Date().toLocaleTimeString(lang());}
+function renderNotes(){$("notes").replaceChildren(...notes.map(n=>{const li=el("li",n);li.dir="auto";return li;}));}
+function draw(shape){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("class","shape");svg.setAttribute("role","img");svg.setAttribute("aria-label",shape);const tag=shape==="circle"?"circle":shape==="square"?"rect":"polygon",e=document.createElementNS(ns,tag),attrs=shape==="circle"?{cx:50,cy:50,r:35}:shape==="square"?{x:15,y:15,width:70,height:70}:{points:"50,10 90,85 10,85"};for(const [k,v] of Object.entries({...attrs,fill:"#7de5d3",stroke:"#bdf9ef","stroke-width":2}))e.setAttribute(k,v);svg.append(e);result.replaceChildren(el("small",shape),svg);}
+function diagram(items){const flow=el("div",undefined,"flow");items.forEach((s,i)=>{if(i)flow.append(el("span","\u2192","muted"));const n=el("span",s,"node");n.dir="auto";flow.append(n);});result.replaceChildren(el("small","Flowchart / "+items.length+" steps"),flow);}
+function chart(values){const max=Math.max(...values);result.replaceChildren(el("small","Bar chart / "+values.length+" values"));values.forEach((v,i)=>{const r=el("div",undefined,"barrow"),track=el("div",undefined,"bartrack"),fill=el("div",undefined,"barfill");fill.style.width=(v/max*100)+"%";track.append(fill);r.append(el("span",String(i+1)),track,el("span",String(v)));result.append(r);});}
+function cancelTimer(){if(timer){clearInterval(timer.id);timer=null;$("timerline").textContent="Timer cancelled.";}$("cancel-timer").disabled=true;}
+function startTimer(seconds){cancelTimer();const end=Date.now()+seconds*1000;const item={id:null};timer=item;$("cancel-timer").disabled=false;const tick=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));$("timerline").textContent="Timer: "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(!s&&timer===item){clearInterval(item.id);timer=null;$("cancel-timer").disabled=true;$("timerline").textContent="Timer finished.";message("assistant",t("done"));if(!busy&&!rec&&!stage.classList.contains("speaking"))speak(t("done"));}};item.id=setInterval(tick,200);tick();}
+function setBusy(value){busy=value;$("send").disabled=value;$("mic").disabled=value;$("examples").querySelectorAll("button").forEach(b=>b.disabled=value);}
+function abortRec(){if(rec){const r=rec;rec=null;try{r.abort();}catch{}}$("mic").textContent="Mic";}
+function stopAll(){stopSpeech();abortRec();epoch++;if(engine&&busy){try{engine.interruptGenerate();}catch{}state("Stopping generation");}else state("Ready");cancelTimer();}
+function execute(c){switch(c.type){case "calculation":show(c.result,c.expression);receipt(c);reply(t("calc")+c.result);break;case "note":if(notes.length>=100){reply(t("invalid"));break;}notes.push(c.value);renderNotes();show(notes.length,"Session notes");receipt(c);reply(t("note"));break;case "timer":startTimer(c.seconds);show(c.seconds+" s","Timer started");receipt(c);reply(t("timer"));break;case "drawing":draw(c.shape);receipt(c);reply(t("draw"));break;case "diagram":diagram(c.items);receipt(c);reply(t("diagram"));break;case "chart":chart(c.values);receipt(c);reply(t("chart"));break;case "time":{const v=new Date().toLocaleTimeString(lang());show(v,"Device time");receipt(c);reply(t("time")+v);break;}case "help":reply(t("help"));break;default:reply(t("invalid"));}}
+async function run(input){input=input.trim();if(!input||busy||input.length>1000)return;abortRec();stopSpeech();state("Ready");message("user",input);const c=Awaaz.parseCommand(input);if(c.type!=="chat"){execute(c);return;}if(!engine){reply(t("offline"));return;}const id=++epoch;setBusy(true);state("Thinking locally","thinking");try{const messages=[{role:"system",content:"You are "+avatar()+", a concise virtual assistant. Reply in "+({"en-US":"English","ur-PK":"Urdu or Roman Urdu matching the user","hi-IN":"Hindi"}[lang()])+". You cannot access external accounts, files or computer controls. Never claim to have executed actions. If a user requests a supported action, output one line starting ACTION: followed by a command from these exact formats: calculate 25 * 8; note: text; timer 10 seconds; draw circle; diagram: Input > Model > Output; chart: 12, 25, 18; time. Otherwise answer naturally."},...history.slice(-6),{role:"user",content:input}];const r=await engine.chat.completions.create({messages,max_tokens:300,temperature:.4});if(id!==epoch)return;const text=String(r.choices?.[0]?.message?.content||"").trim();if(!text)throw Error("Empty reply");history.push({role:"user",content:input},{role:"assistant",content:text});history=history.slice(-6);state("Ready");const m=text.match(/^ACTION:\s*([^\r\n]+)$/u),proposed=m?Awaaz.parseCommand(m[1]):null;if(proposed&&["calculation","note","timer","drawing","diagram","chart","time"].includes(proposed.type)){message("assistant","Suggested local action: "+m[1]);const button=el("button","Run suggested action");button.type="button";button.onclick=()=>{button.disabled=true;execute(proposed);};result.replaceChildren(el("small",m[1]),button);}else reply(text);}catch{if(id===epoch){state("Model error");reply(t("error"));}}finally{setBusy(false);if(id!==epoch)state("Ready");}}
+function examples(){$("examples").replaceChildren(...t("examples").map(s=>{const b=el("button",s);b.type="button";b.disabled=busy;b.onclick=()=>run(s);return b;}));}
+$("form").onsubmit=e=>{e.preventDefault();if(busy)return;const s=$("prompt").value;$("prompt").value="";run(s);};$("avatar").onchange=()=>{stopAll();stage.classList.toggle("female",$("avatar").value==="female");stage.classList.toggle("male",$("avatar").value==="male");$("character").textContent=avatar();history=[];};$("language").onchange=()=>{stopAll();history=[];refreshVoices();examples();message("assistant",t("hello"));};$("speak").onchange=()=>{if(!$("speak").checked){stopSpeech();if(!busy&&!rec)state("Ready");}};$("stop").onclick=stopAll;$("cancel-timer").onclick=cancelTimer;$("cancel-timer").disabled=true;$("clear-chat").onclick=()=>{stopAll();history=[];chat.replaceChildren();message("assistant",t("hello"));};$("clear-notes").onclick=()=>{notes=[];renderNotes();};$("reset-session").onclick=()=>{stopAll();notes=[];history=[];actions=[];lastReply="";renderNotes();chat.replaceChildren();message("assistant",t("hello"));result.replaceChildren(el("small","Choose a sample command to see the result."));$("receipt").textContent="No actions executed.";$("timerline").textContent="";$("prompt").value="";};$("export").onclick=()=>{const blob=new Blob([JSON.stringify({version:"0.1.0-preview",notes,actions},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="awaaz-session.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+if(synth)synth.addEventListener("voiceschanged",refreshVoices);stage.onpointermove=e=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=stage.getBoundingClientRect(),x=Math.max(-2.5,Math.min(2.5,(e.clientX-r.left-r.width/2)/38)),y=Math.max(-1.6,Math.min(1.6,(e.clientY-r.top-r.height/2)/50));stage.querySelector(".pupils").style.transform=`translate(${x}px,${y}px)`;};stage.onpointerleave=()=>stage.querySelector(".pupils").style.transform="";
+$("mic").onclick=()=>{if(rec){abortRec();state("Ready");return;}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){state("Microphone unavailable / type instead");return;}if(!confirm("Your browser may send audio to its speech provider. You can review the transcript before sending. Continue?"))return;stopSpeech();const r=new SR();rec=r;r.lang=lang();r.continuous=false;r.interimResults=false;r.onstart=()=>{if(rec===r){state("Listening","listening");$("mic").textContent="Cancel mic";}};r.onresult=e=>{if(rec===r){$("prompt").value=Array.from(e.results).map(x=>x[0].transcript).join(" ").slice(0,1000);$("prompt").focus();state("Review transcript, then Send");}};r.onerror=e=>{if(rec===r){rec=null;$("mic").textContent="Mic";state("Mic: "+e.error+" / type instead");}};r.onend=()=>{if(rec===r){rec=null;$("mic").textContent="Mic";if($("status").textContent==="Listening")state("Ready");}};try{r.start();}catch{abortRec();state("Could not start microphone");}};
+$("load-ai").onclick=async()=>{if(loading||engine)return;if(!isSecureContext||!navigator.gpu){$("ai-note").textContent="WebGPU and a secure page are required. Try a recent Chrome or Edge on a compatible device. Commands still work.";return;}if(!confirm("Download an experimental local model and third-party runtime? This uses substantial internet data, storage and GPU memory; no paid API is used."))return;loading=true;$("load-ai").disabled=true;$("ai-note").textContent="Preparing local runtime...";try{const mod=await import("https://esm.run/@mlc-ai/web-llm@0.2.89");engine=await mod.CreateMLCEngine("Qwen2.5-1.5B-Instruct-q4f32_1-MLC",{initProgressCallback:p=>{$("ai-note").textContent=p.text||"Downloading model...";}});$("ai-note").textContent="Local AI loaded. General answers and suggested actions can be wrong; inspect them. No paid API is configured.";$("load-ai").textContent="Local AI enabled";state("Local AI ready");}catch(e){$("ai-note").textContent="Model load failed: "+String(e?.message||e).slice(0,180)+". Commands still work.";$("load-ai").disabled=false;}finally{loading=false;}};
+refreshVoices();examples();message("assistant",t("hello"));
