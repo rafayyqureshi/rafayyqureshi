@@ -1,31 +1,28 @@
-# Awaaz Avatar
+# Awaaz Avatar v0.1.0 — Development Preview
 
-An embodied multilingual assistant prototype with two original stylized animated human characters, a conversation panel and a local action workspace.
+A multilingual, embodied assistant prototype with original stylized male and female avatars, a conversation interface and visible local actions. This is a working early prototype, not a photorealistic human simulation or a production release.
 
-## Try locally
+## Run
 
-From this directory, run `python -m http.server 8000` and open http://localhost:8000. No package installation or account is required for command mode. An HTTPS static host is recommended for microphone access and WebGPU. Select English, Urdu or Hindi, choose a character, and try the visible examples.
+Download and open `awaaz-avatar.html` in Chrome or Edge for basic local commands. For voice recognition and optional WebGPU inference, prefer HTTPS or a local server: run `python -m http.server 8000` in this directory and open http://localhost:8000.
 
-## What this preview actually supports
+Select Zayn or Ayla, the conversation language (English, Urdu/Roman Urdu, Hindi), and a matching installed device voice. Microphone input requires explicit permission and may be processed by the browser's speech provider; review the transcript before sending. No paid API is configured. Reset session clears in-memory data, not downloaded files or browser model caches.
 
-- Two selectable vector avatars with procedural blinking, gaze and speaking-state mouth motion. These are not photorealistic models and the mouth animation is not phoneme-accurate lip-sync.
-- Browser text-to-speech and opt-in speech recognition, with typed fallback. Availability and language quality vary by browser, OS and installed voices. Microphone audio may go to the browser's speech provider; transcripts are reviewed before submission. Avatar gender does not guarantee a particular voice.
-- Bounded direct commands in English, Urdu and Hindi: two-number arithmetic, session notes, timers, local time and three vector shapes. Some Roman Urdu prefixes are accepted. No arbitrary code or computer control. Notes stay in the tab unless exported.
-- Optional experimental local WebLLM chat with Qwen2.5-1.5B-Instruct-q4f32_1-MLC. Explicit opt-in downloads third-party runtime and model files (large download and compatible WebGPU required). No paid API is configured. General AI replies do not execute tools. Urdu/Hindi answer quality and model loading are not yet validated in this preview.
+## Features
 
-## Verification
+- Original animated SVG characters, blinking, gaze, speaking-state mouth animation and word-boundary cues where supported. Mouth motion is approximate and not phoneme-accurate.
+- Local commands: calculations, notes, timers, shapes, flowcharts, bar charts, device time, JSON session export and reset.
+- Example commands: `calculate 25 * 8`, `note: Plan a project`, `timer 10 seconds`, `draw triangle`, `diagram: Input > Model > Output`, `chart: 12, 25, 18, 35`, `time`.
+- Optional local AI: opt in to download WebLLM 0.2.89 and Qwen2.5-1.5B-Instruct-q4f32_1-MLC. Requires compatible WebGPU, a substantial model download and GPU memory. The model may propose an allowlisted local action; explicit user confirmation is required to run it. No arbitrary code execution, device control or external account access.
 
-Run `node --test core.test.cjs`. The 13 parser cases cover multilingual digits and commands, division by zero, timer bounds and unsupported actions. These cases were exercised in JavaScript when authoring the parser. Browser, GPU, microphone and voice tests on real devices are still required before release.
+## Build and verification
 
-## Roadmap
+Run `node --test core.test.cjs` (26 parser tests passed in the authoring environment). Run `python build.py` to generate the standalone HTML. 24 inline headless Chromium UI checks passed, including mocked speech and microphone callbacks. Local file and localhost browser navigation were blocked by the authoring environment, so these are inline UI checks, not deployed-site tests. Physical audio, microphone, GPU inference, multilingual answer quality and cross-browser support remain unverified.
 
-1. Validate the browser UI and device-language speech support, interruptions, privacy and model downloads.
-2. Replace stylized characters with properly licensed realistic VRM humanoids and time-aligned visemes, gaze, head poses and expressions.
-3. Add a validated action interface for useful user-requested tasks with visible results and explicit confirmation for sensitive external actions.
-4. Prepare public HTTPS demo and a tested downloadable version with license, checksums, release notes and installation instructions.
+## Deployment and next steps
 
-## Dependencies and attribution
+Publish index.html, core.js and app.js together to a dedicated static site, or use the standalone HTML as index.html. Enable GitHub Pages in the dedicated repository's Settings > Pages when available; do not overwrite an existing site. Verify HTTPS access, actual downloads, speech permissions and model loading before announcing a release. No official GitHub Release or live URL is verified for this preview.
 
-The original interface and command engine require no external dependencies. Optional AI mode uses the WebLLM project (https://github.com/mlc-ai/web-llm) and Qwen2.5-1.5B-Instruct (https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct; Apache-2.0 model). Pin and bundle the runtime and check all third-party notices before a distributable release. No third-party avatar or real-person likeness is used.
+Next: original or properly licensed realistic 3D characters, phoneme/viseme timing, more natural expressions, hands-free interruption and real-device multilingual QA.
 
-Status: development preview; no published release or verified live deployment yet.
+Original interface and command code are in this project. Optional external dependencies: [WebLLM](https://github.com/mlc-ai/web-llm) and [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), Apache-2.0 projects. Their runtime/model files are not bundled. Review notices before redistributing them.
