@@ -5,6 +5,17 @@
   function parseCommand(input){
     const raw=String(input).trim(), text=normalize(raw).replace(/\u00d7/g,"*").replace(/\u00f7/g,"/");
     if(!raw||raw.length>1000)return {type:"invalid"};
+    // Explicit Roman Urdu utterances only; never infer an action from arbitrary chat.
+    const spoken=text.replace(/[.!?]+$/u, "").trim();
+    let roman=spoken.match(/^(?:(?:mujhe|please)\s+)?(\d+(?:\.\d+)?)\s+(?:aur|or)\s+(\d+(?:\.\d+)?)\s+(jama|plus|add|zarb|multiply)\s+(?:kar do|karo|kar dein)$/iu);
+    if(roman)return parseCommand(roman[1]+(["jama","plus","add"].includes(roman[3].toLowerCase())?" + ":" * ")+roman[2]);
+    roman=spoken.match(/^(?:(?:mujhe|please)\s+)?(\d+(?:\.\d+)?)\s+ko\s+(\d+(?:\.\d+)?)\s+se\s+(multiply|zarb|divide|taqseem|minus)\s+(?:kar do|karo|kar dein)$/iu);
+    if(roman)return parseCommand(roman[1]+(["multiply","zarb"].includes(roman[3].toLowerCase())?" * ":roman[3].toLowerCase()==="minus"?" - ":" / ")+roman[2]);
+    roman=spoken.match(/^(?:(?:mujhe|please)\s+)?(\d+)\s+(seconds?|secs?|minutes?|mins?|second|minute)\s+ka\s+timer\s+(?:lagao|laga do|set karo|set kar do)$/iu);
+    if(roman)return parseCommand("timer "+roman[1]+" "+roman[2]);
+    roman=spoken.match(/^(?:(?:mujhe|please)\s+)?(circle|square|triangle|daira)\s+(?:banao|bana do|bana ke dikhao|bana kar dikhao)$/iu);
+    if(roman)return {type:"drawing",shape:roman[1].toLowerCase()==="daira"?"circle":roman[1].toLowerCase()};
+    if(/^(?:(?:mujhe|please)\s+)?(?:waqt|time)\s+(?:batao|bata do|bata dein)$/iu.test(spoken))return {type:"time"};
     let m=text.match(/^(?:(?:calculate|compute|what is|hisab|hisaab|\u062d\u0633\u0627\u0628|\u0917\u0923\u0928\u093e|\u0939\u093f\u0938\u093e\u092c)\s+)?(-?\d+(?:\.\d+)?)\s*([+\-*/xX]|plus|minus|times|divided by|multiply by|\u062c\u0645\u0639|\u0636\u0631\u0628|\u091c\u094b\u0921\u093c|\u0917\u0941\u0923\u093e)\s*(-?\d+(?:\.\d+)?)\s*(?:[=?\u061f])?$/iu);
     if(m){const a=Number(m[1]),b=Number(m[3]),op=m[2].toLowerCase(),result=["+","plus","\u062c\u0645\u0639","\u091c\u094b\u0921\u093c"].includes(op)?a+b:["-","minus"].includes(op)?a-b:["/","divided by"].includes(op)?a/b:a*b;return Number.isFinite(result)?{type:"calculation",expression:m[1]+" "+op+" "+m[3],result}:{type:"invalid"};}
     m=raw.match(/^(?:note karo|make a note|note|remember|\u0646\u0648\u0679|\u06cc\u0627\u062f \u0631\u06a9\u06be\u0648|\u0928\u094b\u091f|\u092f\u093e\u0926 \u0930\u0916\u094b)(?:\s*[:\uff1a]\s*|\s+)(.+)$/isu);
