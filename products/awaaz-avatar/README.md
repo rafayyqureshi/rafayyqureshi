@@ -1,28 +1,26 @@
-# Awaaz Avatar v0.1.0 — Development Preview
+# Awaaz Avatar v0.2.0 — Development Preview
 
-A multilingual, embodied assistant prototype with original stylized male and female avatars, a conversation interface and visible local actions. This is a working early prototype, not a photorealistic human simulation or a production release.
+An interactive multilingual virtual assistant with original CPU-rendered 3D male/female robots and an illustrated human fallback. The 3D renderer uses ray/ellipsoid intersection, depth and lighting with no external avatar assets or dedicated GPU requirement. Gaze, blink, head pose and approximate speaking-state mouth movements are implemented. Stylized, not photorealistic; no phoneme-accurate lip-sync.
 
-## Run
+## Try locally
 
-Download and open `awaaz-avatar.html` in Chrome or Edge for basic local commands. For voice recognition and optional WebGPU inference, prefer HTTPS or a local server: run `python -m http.server 8000` in this directory and open http://localhost:8000.
+Download and open awaaz-avatar.html in Chrome or Edge. For voice and optional AI, use a secure HTTPS page or run `python -m http.server 8000` in this directory and visit http://localhost:8000. Basic commands work offline, without an account. Select Zayn/Ayla, language, 3D or illustrated style and an available voice. Microphone access is opt-in; the browser may transmit audio to its speech provider. Review the transcript before sending. Browser speech synthesis may also use remote voices.
 
-Select Zayn or Ayla, the conversation language (English, Urdu/Roman Urdu, Hindi), and a matching installed device voice. Microphone input requires explicit permission and may be processed by the browser's speech provider; review the transcript before sending. No paid API is configured. Reset session clears in-memory data, not downloaded files or browser model caches.
+## Local actions and AI
 
-## Features
+English, Urdu, Hindi and selected Roman Urdu commands cover calculations, notes, timers, drawings, flowcharts, charts and local time. Example: `25 aur 8 jama karo`, `mujhe circle bana ke dikhao`, `diagram: Input > Model > Output`. Optional model-proposed actions must be explicitly confirmed; Stop, a new message or language change invalidates proposals. No external computer/account access, arbitrary execution or paid API.
 
-- Original animated SVG characters, blinking, gaze, speaking-state mouth animation and word-boundary cues where supported. Mouth motion is approximate and not phoneme-accurate.
-- Local commands: calculations, notes, timers, shapes, flowcharts, bar charts, device time, JSON session export and reset.
-- Example commands: `calculate 25 * 8`, `note: Plan a project`, `timer 10 seconds`, `draw triangle`, `diagram: Input > Model > Output`, `chart: 12, 25, 18, 35`, `time`.
-- Optional local AI: opt in to download WebLLM 0.2.89 and Qwen2.5-1.5B-Instruct-q4f32_1-MLC. Requires compatible WebGPU, a substantial model download and GPU memory. The model may propose an allowlisted local action; explicit user confirmation is required to run it. No arbitrary code execution, device control or external account access.
+- WebLLM 0.2.89 with Qwen2.5-1.5B-Instruct-q4f32_1-MLC (Apache-2.0 base model; model repository about 880 MB before overhead, approximately 1.9 GB estimated VRAM; compatible WebGPU required). General conversation and Urdu/Hindi quality are unverified.
+- Chrome Prompt API is an experimental no-key, on-device alternative for English only in this app. Chrome documents 22 GB free storage and compatible CPU/GPU hardware. The API may trigger a model download after opt-in. Each prompt clones a session and cancellation uses AbortController. See https://developer.chrome.com/docs/ai/prompt-api. Unsupported browsers/languages fall back to local commands or WebLLM.
 
-## Build and verification
+## Verification
 
-Run `node --test core.test.cjs` (26 parser tests passed in the authoring environment). Run `python build.py` to generate the standalone HTML. 24 inline headless Chromium UI checks passed, including mocked speech and microphone callbacks. Local file and localhost browser navigation were blocked by the authoring environment, so these are inline UI checks, not deployed-site tests. Physical audio, microphone, GPU inference, multilingual answer quality and cross-browser support remain unverified.
+Authoring build: 40 Node parser tests, 24 inline Chromium UI checks, 10 proposal lifecycle checks and 14 advanced checks passed. The CPU 3D renderer was exercised in Chromium; Chrome AI and speech/microphone checks used mocked callbacks, not actual model inference or physical hardware. Real GPU, language conversation quality and HTTPS deployment remain unverified. Run `python build.py`, `node --test core.test.cjs` and `python browser_test.py`. Additional UI regression scripts are in the local ZIP preview; no official GitHub release exists yet.
 
-## Deployment and next steps
+## Deployment
 
-Publish index.html, core.js and app.js together to a dedicated static site, or use the standalone HTML as index.html. Enable GitHub Pages in the dedicated repository's Settings > Pages when available; do not overwrite an existing site. Verify HTTPS access, actual downloads, speech permissions and model loading before announcing a release. No official GitHub Release or live URL is verified for this preview.
+Use a dedicated free GitHub Pages site; do not replace an existing portfolio site. To deploy this static build, create a separate public repository if authorized, copy index.html, core.js, app.js, avatar3d.js, native-ai.js (or rename the standalone HTML to index.html), enable Settings > Pages > Deploy from a branch, select main/root and save. Verify the published HTTPS URL and test microphone/model support before sharing. No public demo URL is verified.
 
-Next: original or properly licensed realistic 3D characters, phoneme/viseme timing, more natural expressions, hands-free interruption and real-device multilingual QA.
+## Uninstall and license
 
-Original interface and command code are in this project. Optional external dependencies: [WebLLM](https://github.com/mlc-ai/web-llm) and [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), Apache-2.0 projects. Their runtime/model files are not bundled. Review notices before redistributing them.
+Delete the files and clear site data/model caches through browser settings if desired. The original source is MIT licensed. Optional model/runtime assets are not bundled; see the WebLLM and Qwen project licenses. No paid service or external account was used. 
