@@ -2,7 +2,7 @@
 from pathlib import Path
 p=Path(__file__).resolve().parent
 html=(p/'index.html').read_text(encoding='utf-8')
-for name in ('core.js','app.js'):
+for name in ('core.js','app.js','avatar3d.js','native-ai.js'):
     marker=f'<script src="{name}"></script>'
     if html.count(marker)!=1:
         raise ValueError(f'Expected one script reference: {name}')
