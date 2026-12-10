@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Awaaz Avatar, a multilingual virtual assistant prototype.">
+<title>Awaaz Avatar · Interactive assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111e;--panel:#111d2d;--line:#263c53;--ink:#edf6ff;--muted:#a7b9cd;--cyan:#79ead7;--purple:#9ba9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#203350 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button,select,input,textarea{color:var(--ink);background:#17273a;border:1px solid var(--line);border-radius:10px;padding:10px}button{cursor:pointer}button:hover{border-color:var(--cyan)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--cyan);color:#0b2430;border-color:var(--cyan);font-weight:700}small,.muted{color:var(--muted)}header{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:24px;gap:12px}header strong{font-size:22px;letter-spacing:-.8px}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--cyan);font-weight:700}.layout{display:grid;grid-template-columns:minmax(290px,1fr) minmax(300px,1.1fr);max-width:1250px;margin:auto;padding:0 24px 24px;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:4px;flex:1;min-width:125px}.field label{font-size:12px;color:var(--muted)}.stage{position:relative;margin:16px 0;background:radial-gradient(ellipse at 50% 40%,#34516b,#0c1728 69%);border-radius:16px;border:1px solid #30465e;text-align:center;overflow:hidden}.stage svg{display:block;width:100%;max-height:370px;margin:auto}.stage-caption{position:absolute;left:14px;bottom:12px;font-size:12px;color:#d3e5f7}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px}.status:before{content:"";display:block;width:8px;height:8px;background:var(--cyan);border-radius:50%}.chat{height:220px;overflow:auto;display:flex;flex-direction:column;gap:12px;margin:14px 0;padding:6px}.message{max-width:90%;border-radius:12px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#203449}.message.user{align-self:flex-end;background:#344467}.message b{font-size:11px;display:block;color:var(--cyan);margin-bottom:3px}.message.user b{color:#c8d1ff}form{display:flex;gap:8px}#prompt{flex:1;min-width:0}h2{font-size:17px;margin:0}h3{font-size:14px;margin:14px 0 8px}.result{display:grid;place-items:center;min-height:140px;background:#0c1726;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;overflow-wrap:anywhere}.result strong{font-size:32px;color:var(--cyan)}.result svg{width:100px;height:100px}.receipt{font-size:12px;color:var(--muted);margin-top:8px}.notes{padding-left:20px;max-height:110px;overflow:auto;overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{font-size:12px;padding:7px 9px}.info{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0}.head{transform-origin:50% 55%;animation:breathe 5s ease-in-out infinite}.eyes{transform-origin:50% 50%;transform-box:fill-box;animation:blink 5.8s linear infinite}.pupil{transition:transform .14s}.mouth{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.15)}.speaking .mouth{animation:talk .21s ease-in-out infinite alternate}.speaking .head{animation:nod 1.9s ease-in-out infinite}.female .male-hair,.female .male-brow,.male .female-hair,.male .female-brow{display:none}.female .face{fill:url(#skinF)}.female .suit{fill:#46558c}.female .neck{fill:#c58b78}.female .lip{stroke:#9d445d}.male .lip{stroke:#8a544b}@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}@keyframes breathe{50%{transform:translateY(3px)}}@keyframes talk{from{transform:scaleY(.17)}to{transform:scaleY(1)}}@keyframes nod{50%{transform:translateY(2px) rotate(1.2deg)}}@media(prefers-reduced-motion:reduce){.head,.eyes,.speaking .head,.speaking .mouth{animation:none!important}.speaking .mouth{transform:scaleY(.65)}.pupil{transition:none}}@media(max-width:760px){.layout{grid-template-columns:1fr;padding:0 12px 12px}header{padding:16px}.panel{padding:14px}header small{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">Embodied AI · Research preview</div><strong>Awaaz Avatar</strong></div><small>v0.1.0-preview · No account needed</small></header>
+<main class="layout">
+<section class="panel" aria-label="Virtual assistant">
+<div class="controls">
+<div class="field"><label for="avatar">Character</label><select id="avatar"><option value="male">Zayn · Male</option><option value="female">Ayla · Female</option></select></div>
+<div class="field"><label for="language">Conversation language</label><select id="language"><option value="en-US">English</option><option value="ur-PK">Urdu / Roman Urdu</option><option value="hi-IN">Hindi</option></select></div>
+</div>
+<div class="stage male" id="stage">
+<svg viewBox="0 0 320 340" role="img" aria-label="Original stylized virtual human with blinking eyes">
+<defs><radialGradient id="skinM" cx=".34" cy=".25" r=".85"><stop stop-color="#f6c8a6"/><stop offset="1" stop-color="#a86d55"/></radialGradient><radialGradient id="skinF" cx=".32" cy=".25" r=".9"><stop stop-color="#f8d6bf"/><stop offset="1" stop-color="#b77967"/></radialGradient><linearGradient id="hair" x2=".7" y2="1"><stop stop-color="#354153"/><stop offset="1" stop-color="#121a28"/></linearGradient><linearGradient id="jacket" x2="1" y2="1"><stop stop-color="#4a5b73"/><stop offset="1" stop-color="#172638"/></linearGradient></defs>
+<circle cx="160" cy="148" r="132" fill="none" stroke="#72c7d0" opacity=".19" stroke-width="2"/><circle cx="160" cy="148" r="120" fill="none" stroke="#72c7d0" opacity=".1" stroke-dasharray="4 12"/>
+<g class="head">
+<path class="female-hair" d="M86 121Q77 29 158 31Q241 31 235 125L243 259Q218 287 198 258H120Q83 272 73 249Z" fill="url(#hair)"/>
+<path d="M129 203L129 257Q160 280 191 257V203Z" class="neck" fill="#ab765d"/>
+<path class="suit" d="M26 340L34 298Q42 269 129 247L160 282L191 247Q278 269 286 298L294 340Z" fill="url(#jacket)"/>
+<path d="M129 251L160 282L191 251L176 340H144Z" fill="#dce8ef" opacity=".85"/>
+<path d="M129 249L105 270L127 298L116 310L144 340L160 282ZM191 249L215 270L193 298L204 310L176 340L160 282Z" fill="#657c95" opacity=".6"/>
+<ellipse cx="99" cy="146" rx="11" ry="18" fill="#ba8066"/><ellipse cx="221" cy="146" rx="11" ry="18" fill="#ba8066"/>
+<path class="face" d="M100 112Q96 61 160 55Q224 61 220 112L218 172Q213 210 179 232Q160 241 141 232Q107 210 102 172Z" fill="url(#skinM)"/>
+<path class="male-hair" d="M99 137Q80 91 100 61Q117 36 166 41Q199 29 225 58Q239 86 221 130L212 89Q167 90 141 68Q128 96 104 103Z" fill="url(#hair)"/>
+<path class="female-hair" d="M92 145Q77 95 100 61Q121 35 158 39Q211 27 231 81Q242 111 220 160L212 110Q186 98 174 67Q149 99 107 116Z" fill="url(#hair)"/>
+<path class="male-brow" d="M113 125Q132 115 147 124M173 124Q190 115 207 125" fill="none" stroke="#4b302a" stroke-width="5" stroke-linecap="round"/>
+<path class="female-brow" d="M113 124Q133 113 147 123M173 123Q191 113 207 124" fill="none" stroke="#65404a" stroke-width="3" stroke-linecap="round"/>
+<g class="eyes"><path d="M113 139Q130 126 147 139Q130 149 113 139M173 139Q190 126 207 139Q190 149 173 139" fill="#f5e9db" stroke="#775850" stroke-width="1.4"/>
+<g class="pupil"><circle cx="131" cy="139" r="5.5" fill="#526d70"/><circle cx="131" cy="139" r="2.8" fill="#132334"/><circle cx="129" cy="137" r="1.4" fill="#fff"/><circle cx="189" cy="139" r="5.5" fill="#526d70"/><circle cx="189" cy="139" r="2.8" fill="#132334"/><circle cx="187" cy="137" r="1.4" fill="#fff"/></g></g>
+<path d="M158 143L151 167Q160 174 169 167" fill="none" stroke="#9e695d" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="160" cy="190" rx="18" ry="12" fill="#593040" class="mouth"/>
+<path class="lip" d="M142 189Q160 195 178 189" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M150 213Q160 216 170 213" stroke="#9f6b5a" stroke-width="1.5" fill="none" opacity=".55"/>
+</g></svg>
+<div class="stage-caption"><span class="status" id="status" role="status">Ready · command mode</span></div>
+</div>
+<div class="controls">
+<div class="field"><label for="voice">Device voice</label><select id="voice"><option value="">Automatic</option></select></div>
+<label><input type="checkbox" id="speak" checked> Speak replies</label>
+<button id="stop" type="button">Stop</button>
+</div>
+<p class="info" id="voice-note">Voice availability depends on your operating system and browser. The avatar mouth motion is a speaking-state animation, not precise lip-sync.</p>
+<h3>Local AI engine <small>· experimental</small></h3>
+<button type="button" id="load-ai">Enable general AI conversation</button>
+<p class="info" id="ai-note">Optional WebGPU model; requires a compatible GPU and a substantial model download. The command tools work without loading it.</p>
+</section>
+<section class="panel" aria-label="Conversation and actions">
+<div class="controls" style="justify-content:space-between"><h2>Conversation</h2><button type="button" id="clear-chat">Clear chat</button></div>
+<div id="chat" class="chat" role="log" aria-live="polite"></div>
+<form id="form"><input id="prompt" autocomplete="off" placeholder="Say or type a command..." aria-label="Message" maxlength="1000" required><button type="button" id="mic">Mic</button><button class="primary" type="submit" id="send">Send</button></form>
+<p class="info" id="mic-note">Microphone recognition is opt-in. Depending on your browser, audio may be sent to its speech provider. Review the transcript before sending.</p>
+<div class="chips" id="examples"></div>
+<h2>Live action workspace</h2>
+<p class="info">Actions are limited to this page; no device access or arbitrary code execution.</p>
+<div id="result" class="result" aria-live="polite"><small>Try an example to see a real result here.</small></div>
+<div id="receipt" class="receipt">No actions executed.</div>
+<h3>Session notes</h3>
+<ul class="notes" id="notes"></ul>
+<button type="button" id="export">Export notes</button> <button type="button" id="clear-notes">Clear notes</button>
+</section>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body></html>
