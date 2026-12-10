@@ -63,7 +63,14 @@ def sync(database, root):
         return counts
 
 
-def search(database, query, limit=5):
+def open_index(database):
+    uri = Path(database).resolve().as_uri() + "?mode=ro"
+    db = sqlite3.connect(uri, uri=True, timeout=5)
+    db.row_factory = sqlite3.Row
+    return db
+
+
+def search(database, query, limit=5, *, with_revision=False):
     if not 1 <= limit <= 100:
         raise ValueError("limit must be from 1 to 100")
     terms = list(dict.fromkeys(re.findall(r"[^\W_]+", query.casefold())))
@@ -72,16 +79,32 @@ def search(database, query, limit=5):
     if len(terms) > 64:
         raise ValueError("query exceeds 64 unique terms")
     expression = " OR ".join(f'"{term}"' for term in terms)
-    uri = Path(database).resolve().as_uri() + "?mode=ro"
-    with closing(sqlite3.connect(uri, uri=True, timeout=30)) as db:
-        db.row_factory = sqlite3.Row
-        rows = db.execute("""
-            SELECT path, first_line, last_line,
+    revision = "(SELECT digest FROM docs WHERE docs.path=passages.path) AS revision," if with_revision else ""
+    with closing(open_index(database)) as db:
+        rows = db.execute(f"""
+            SELECT path, first_line, last_line, {revision}
                    snippet(passages, 3, '[', ']', ' … ', 24) AS excerpt
             FROM passages WHERE passages MATCH ?
             ORDER BY rank, path, first_line LIMIT ?
         """, (expression, limit))
         return [dict(row) for row in rows]
+
+
+class StaleCitation(ValueError):
+    """The document was updated or removed after the search."""
+
+
+def cited_passage(database, path, revision, first_line):
+    with closing(open_index(database)) as db:
+        db.execute("BEGIN")
+        document = db.execute("SELECT digest FROM docs WHERE path=?", (path,)).fetchone()
+        if document is None or document["digest"] != revision:
+            raise StaleCitation("Document changed or was removed. Run your search again.")
+        passage = db.execute("""
+            SELECT body, first_line, last_line FROM passages
+            WHERE path=? AND first_line=? LIMIT 1
+        """, (path, first_line)).fetchone()
+        return dict(passage) if passage is not None else None
 
 
 def main():
