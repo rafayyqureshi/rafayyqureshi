@@ -2,7 +2,7 @@
 
 I build Python APIs, machine learning pipelines and web interfaces. I’m based in Multan, Pakistan, and open to software engineering roles and freelance work.
 
-[Portfolio](https://rafay-qureshi-studio.netlify.app/) · [Contact me](https://rafay-qureshi-studio.netlify.app/#contact)
+[Portfolio](https://rafay-qureshi.netlify.app/) · [Contact me](https://rafay-qureshi.netlify.app/#contact)
 
 ## Selected projects
 
@@ -10,7 +10,7 @@ I build Python APIs, machine learning pipelines and web interfaces. I’m based 
 
 How close will two vessels get if each maintains its speed and course? I built a Flask prototype that processes AIS reports, plots trajectories and estimates the closest point of approach.
 
-[Trace the incoming messages](https://github.com/rafayyqureshi/aisstream/blob/main/ais_stream.py) · [Inspect the geometry](https://github.com/rafayyqureshi/aisstream/blob/main/cpa_utils.py) · [Try a simulated crossing](https://rafay-qureshi-studio.netlify.app/#work)
+[Trace the incoming messages](https://github.com/rafayyqureshi/aisstream/blob/main/ais_stream.py) · [Inspect the geometry](https://github.com/rafayyqureshi/aisstream/blob/main/cpa_utils.py) · [Try a simulated crossing](https://rafay-qureshi.netlify.app/#work)
 
 ### [EmotionSense2](https://github.com/rafayyqureshi/EmotionSense2) · Natural language processing
 
